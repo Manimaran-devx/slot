@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>Student Timetable | Manimaran</title>
+  <style>
+    :root { color-scheme: light; --navy:#10243b; --blue:#2456a6; --teal:#dff4f2; --gold:#f1c75b; --ink:#203047; --muted:#718096; --line:#dce5ef; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; padding:36px 20px 52px; color:var(--ink); background:linear-gradient(145deg,#edf4fb 0%,#f8fafc 55%,#e6f1f0 100%); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+    .page { max-width:1120px; margin:auto; }
+    .hero { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:30px 36px; border-radius:22px; color:white; background:linear-gradient(115deg,#10243b,#2456a6); box-shadow:0 18px 40px #10243b24; }
+    .hero:after { content:""; position:absolute; width:270px; height:270px; right:14%; top:-205px; border:1px solid #ffffff20; border-radius:50%; box-shadow:0 0 0 32px #ffffff0b,0 0 0 66px #ffffff08; }
+    .brand { position:relative; z-index:1; min-width:0; }
+    .eyebrow { margin:0 0 9px; color:#bcd4fa; font-size:.76rem; font-weight:750; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(1.7rem,4vw,2.6rem); line-height:1.1; letter-spacing:-.035em; }
+    .student { margin:10px 0 0; color:#e0eaf7; font-size:1rem; }
+    .logo { position:relative; z-index:1; display:block; width:220px; max-height:90px; object-fit:contain; padding:10px 14px; border-radius:14px; background:white; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:32px 2px 13px; }
+    h2 { margin:0; color:var(--navy); font-size:1.18rem; letter-spacing:-.02em; }
+    .section-head p { margin:5px 0 0; color:var(--muted); font-size:.9rem; }
+    .badge { flex:none; padding:8px 12px; border:1px solid #d8e2ed; border-radius:999px; color:#36516c; background:#fff; font-size:.78rem; font-weight:700; }
+    .card { overflow-x:auto; border:1px solid #e1e9f1; border-radius:17px; background:white; box-shadow:0 10px 28px #1836550b; }
+    table { width:100%; border-collapse:collapse; text-align:center; }
+    .schedule { min-width:700px; }
+    th,td { padding:15px 12px; border-bottom:1px solid var(--line); }
+    thead th { color:#eaf1fb; background:var(--navy); font-size:.82rem; font-weight:700; letter-spacing:.035em; }
+    thead th:first-child { border-radius:0; }
+    tbody th { width:140px; color:var(--navy); background:#f6f8fb; font-size:.83rem; letter-spacing:.035em; }
+    tbody td { font-size:.91rem; font-weight:650; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:0; }
+    .class { color:#214e87; background:#edf4ff; }
+    .free { color:#617286; background:#f7f9fb; font-size:.81rem; font-weight:550; }
+    .lunch { min-width:50px; color:#365c58; background:var(--teal); font-size:.82rem; font-weight:750; letter-spacing:.12em; }
+    .subjects { min-width:520px; }
+    .subjects thead th { background:#2456a6; }
+    .subjects tbody th { width:70px; background:#f6f8fb; }
+    .subjects td { text-align:left; }
+    .code { width:170px; color:#36516c; font-variant-numeric:tabular-nums; }
+    footer { margin:22px 0 0; color:var(--muted); text-align:center; font-size:.8rem; }
+    @media (max-width:650px) { body { padding:18px 12px 32px; } .hero { align-items:flex-start; flex-direction:column-reverse; padding:22px; border-radius:17px; } .logo { width:170px; max-height:74px; } .section-head { align-items:flex-start; flex-direction:column; margin-top:25px; } th,td { padding:12px 10px; } }
+    @media print { body { padding:0; background:#fff; } .hero,.card { box-shadow:none; } .hero { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="brand">
+        <p class="eyebrow">Weekly class schedule</p>
+        <h1>Student Timetable</h1>
+        <p class="student">Manimaran <span aria-hidden="true">·</span> Academic week</p>
+      </div>
+      <img class="logo" src="/static/logo.png" alt="College logo">
+    </header>
+
+    <section aria-labelledby="weekly-title">
+      <div class="section-head">
+        <div><h2 id="weekly-title">Weekly slots</h2><p>Monday to Saturday · Class times at a glance</p></div>
+        <span class="badge">12:00–1:00 · Lunch</span>
+      </div>
+      <div class="card">
+        <table class="schedule">
+          <thead><tr><th scope="col">Day</th><th scope="col">8:00–10:00</th><th scope="col">10:00–12:00</th><th scope="col">12:00–1:00</th><th scope="col">1:00–3:00</th><th scope="col">3:00–5:00</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td class="free">Free slot</td><td class="class">Web App</td><td class="lunch" rowspan="6">LUNCH</td><td class="class">Python</td><td class="free">Free slot</td></tr>
+            <tr><th scope="row">Tuesday</th><td class="free">Free slot</td><td class="class">Statistics</td><td class="class">English</td><td class="free">Free slot</td></tr>
+            <tr><th scope="row">Wednesday</th><td class="free">Free slot</td><td class="free">Free slot</td><td class="class">Mentor</td><td class="free">Free slot</td></tr>
+            <tr><th scope="row">Thursday</th><td class="class">Machine Learning</td><td class="class">Statistics</td><td class="class">English</td><td class="free">Free slot</td></tr>
+            <tr><th scope="row">Friday</th><td class="class">Machine Learning</td><td class="class">Python</td><td class="class">C Programming</td><td class="free">Free slot</td></tr>
+            <tr><th scope="row">Saturday</th><td class="class">Statistics</td><td class="class">C Programming</td><td class="free">Free slot</td><td class="class">Web App</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="subjects-title">
+      <div class="section-head"><div><h2 id="subjects-title">Subject guide</h2><p>Course codes and full subject names</p></div></div>
+      <div class="card">
+        <table class="subjects">
+          <thead><tr><th scope="col">No.</th><th scope="col">Subject code</th><th scope="col">Subject name</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">01</th><td class="code">4S3-1</td><td>Python Programming</td></tr>
+            <tr><th scope="row">02</th><td class="code">4V1-2</td><td>Communication English</td></tr>
+            <tr><th scope="row">03</th><td class="code">4I3-1</td><td>Introduction to Machine Learning</td></tr>
+            <tr><th scope="row">04</th><td class="code">4L1-1</td><td>Fundamentals of C Programming</td></tr>
+            <tr><th scope="row">05</th><td class="code">4M3-1</td><td>Statistics and Numerical Methods</td></tr>
+            <tr><th scope="row">06</th><td class="code">6J1-1</td><td>Fundamentals of Web Application Development</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Keep your week organized, one slot at a time.</footer>
+  </main>
+</body>
+</html>
